@@ -1,0 +1,234 @@
+/* =========================
+   RESET & BASE – SIPK
+========================= */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #7f1d1d 0%, #f97316 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   WRAPPER
+========================= */
+#wrapper {
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 280px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 1000;
+}
+
+#sidebar-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(185, 28, 28, 0.6),
+        rgba(249, 115, 22, 0.6)
+    );
+    z-index: -1;
+}
+
+/* =========================
+   SIDEBAR HEADING
+========================= */
+.sidebar-heading {
+    font-size: 1.4rem;
+    font-weight: 800;
+    padding: 1.5rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-heading::before {
+    content: '🚒';
+    font-size: 2rem;
+    animation: sirine 1.2s infinite alternate;
+}
+
+@keyframes sirine {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+/* =========================
+   MENU
+========================= */
+.list-group {
+    padding: 1rem;
+}
+
+.list-group-item {
+    background: transparent;
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(6px);
+}
+
+.list-group-item.active {
+    background: rgba(220, 38, 38, 0.9);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+}
+
+/* ICON MENU */
+.list-group-item:nth-child(1)::after { content: '🔥'; position: absolute; right: 20px; }
+.list-group-item:nth-child(2)::after { content: '📍'; position: absolute; right: 20px; }
+.list-group-item:nth-child(3)::after { content: '👨‍🚒'; position: absolute; right: 20px; }
+.list-group-item:nth-child(4)::after { content: '🧾'; position: absolute; right: 20px; }
+.list-group-item:nth-child(5)::after { content: '⚙️'; position: absolute; right: 20px; }
+
+/* =========================
+   PAGE CONTENT
+========================= */
+#page-content-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #7f1d1d !important;
+}
+
+.navbar-brand::after {
+    content: ' | SIPK SUMATERA UTARA';
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.container-fluid {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    margin: 1.5rem;
+    padding: 2rem;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #b91c1c, #f97316);
+    color: white;
+    font-weight: 700;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-primary {
+    background: linear-gradient(135deg, #b91c1c, #f97316);
+    border: none;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   TABLE
+========================= */
+.table thead {
+    background: linear-gradient(135deg, #b91c1c, #f97316);
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: rgba(249, 115, 22, 0.1);
+}
+
+/* =========================
+   FORM
+========================= */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+}
+
+.form-control:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3);
+}
+
+/* =========================
+   BADGE STATUS LAPORAN
+========================= */
+.badge.dilaporkan {
+    background: #dc2626;
+    color: white;
+}
+
+.badge.diproses {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge.selesai {
+    background: #16a34a;
+    color: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        width: 240px;
+        position: fixed;
+        margin-left: -240px;
+    }
+
+    #sidebar-wrapper.show {
+        margin-left: 0;
+    }
+}
